@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rav</title>
+  <meta name="description" content="Rav. Physics at UW, rocket software, telescope gear, and little tools for the web." />
+  <meta name="theme-color" content="#e9e8e3" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..900&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div id="grid" class="grid" aria-hidden="true"></div>
+  <main id="viewport" class="viewport">
+    <div id="world" class="world"></div>
+  </main>
+
+  <a class="logo" href="#intro" data-go="intro">Rav</a>
+
+  <nav class="menu" id="menu" aria-label="Site">
+    <button class="menu-bar" id="menuBtn" aria-expanded="false" aria-controls="menuPanel">
+      <span>Menu</span>
+      <span class="menu-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+    </button>
+    <div class="menu-panel" id="menuPanel"><div class="menu-inner">
+      <ol class="menu-list" id="menuList"></ol>
+      <ul class="menu-socials" id="menuSocials"></ul>
+      <a class="menu-cta" id="menuCta" href="#">Email me</a>
+    </div></div>
+  </nav>
+
+  <div class="readout" aria-hidden="true">
+    <span id="where">Seattle <b id="clock">--:--</b></span>
+    <span id="count"></span>
+  </div>
+
+  <div id="viewer" class="viewer" role="dialog" aria-modal="true" aria-label="Project" hidden></div>
+  <div id="toast" class="toast" role="status"></div>
+
+  <div id="track" class="track" aria-hidden="true"></div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

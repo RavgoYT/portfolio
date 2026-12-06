@@ -1,0 +1,8 @@
+node_modules
+dist
+.env.local
+.env*.local
+
+# full-size originals; the resized copies in src/photos are committed
+/instagram/*
+!/instagram/.gitkeep

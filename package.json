@@ -1,0 +1,24 @@
+{
+  "name": "ravgo-dev",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "predev": "node scripts/photos.mjs", "dev": "vite", "photos": "node scripts/photos.mjs",
+    "sites": "node scripts/sites.mjs",
+    "github": "node scripts/github.mjs",
+    "instagram": "node scripts/instagram.mjs",
+    "data": "node scripts/photos.mjs && node scripts/sites.mjs && node scripts/github.mjs && node scripts/instagram.mjs",
+    "prebuild": "npm run data",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "gsap": "^3.13.0",
+    "lenis": "^1.3.0"
+  },
+  "devDependencies": {
+    "sharp": "^0.35.6",
+    "vite": "^7.0.0"
+  }
+}

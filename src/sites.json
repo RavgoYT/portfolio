@@ -1,0 +1,82 @@
+[
+  {
+    "host": "bbg.ravgo.dev",
+    "url": "https://bbg.ravgo.dev/",
+    "title": "100 things for bbg",
+    "desc": "",
+    "image": "",
+    "checked": "2026-12-06"
+  },
+  {
+    "host": "colors.ravgo.dev",
+    "url": "https://colors.ravgo.dev/",
+    "title": "Color Palette Generator",
+    "desc": "",
+    "image": "",
+    "checked": "2026-12-06"
+  },
+  {
+    "host": "compress.ravgo.dev",
+    "url": "https://compress.ravgo.dev/",
+    "title": "Image Compressor",
+    "desc": "",
+    "image": "",
+    "checked": "2026-12-06"
+  },
+  {
+    "host": "duellum.ravgo.dev",
+    "url": "https://duellum.ravgo.dev/",
+    "title": "Duellum WiP",
+    "desc": "",
+    "image": "",
+    "checked": "2026-12-06"
+  },
+  {
+    "host": "issues.ravgo.dev",
+    "url": "https://issues.ravgo.dev/",
+    "title": "Issues",
+    "desc": "",
+    "image": "",
+    "checked": "2026-12-06"
+  },
+  {
+    "host": "mazes.ravgo.dev",
+    "url": "https://mazes.ravgo.dev/",
+    "title": "Maze Generation & Pathfinding",
+    "desc": "",
+    "image": "",
+    "checked": "2026-12-06"
+  },
+  {
+    "host": "photos.ravgo.dev",
+    "url": "https://photos.ravgo.dev/",
+    "title": "Gallery",
+    "desc": "",
+    "image": "",
+    "checked": "2026-12-06"
+  },
+  {
+    "host": "quest.ravgo.dev",
+    "url": "https://quest.ravgo.dev/",
+    "title": "",
+    "desc": "",
+    "image": "",
+    "checked": "2026-12-06"
+  },
+  {
+    "host": "slate.ravgo.dev",
+    "url": "https://slate.ravgo.dev/",
+    "title": "Untitled document - Slate Docs",
+    "desc": "",
+    "image": "",
+    "checked": "2026-12-06"
+  },
+  {
+    "host": "space.ravgo.dev",
+    "url": "https://space.ravgo.dev/",
+    "title": "3D Solar System Simulation",
+    "desc": "",
+    "image": "",
+    "checked": "2026-12-06"
+  }
+]

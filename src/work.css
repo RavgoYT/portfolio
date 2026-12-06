@@ -1,0 +1,77 @@
+/* ravgo.dev/work: same paper and folders, laid out as a normal scrolling page */
+.work-page { min-height: 100vh; }
+.work-page .grid { background-attachment: fixed; }
+html:has(.work-page) { scroll-behavior: smooth; scroll-padding-top: 24px; }
+@media (prefers-reduced-motion: reduce) { html:has(.work-page) { scroll-behavior: auto; } }
+
+.work { position: relative; z-index: 1; max-width: 1180px; margin: 0 auto; padding: 120px var(--gutter) 80px 280px; }
+.work-head { margin-bottom: 70px; }
+.work-head .display { font-size: clamp(110px, 16vw, 200px); }
+.work-head .lede { max-width: 42ch; }
+
+/* side index */
+.work-nav {
+  position: fixed; z-index: 30; left: var(--gutter); top: 120px; width: 210px;
+  display: flex; flex-direction: column; gap: 2px;
+}
+.work-nav a {
+  display: flex; gap: 12px; align-items: baseline; padding: 7px 0; text-decoration: none;
+  font: 500 14px/1.25 var(--sans); color: var(--ink-3); transition: color .2s, transform .45s var(--out);
+}
+.work-nav a b { font: 500 11px/1 var(--mono); letter-spacing: .08em; color: var(--ink-3); }
+.work-nav a:hover { color: var(--ink); transform: translateX(4px); }
+.work-nav a.on { color: var(--ink); }
+.work-nav a.on b { color: var(--green); }
+
+/* a folder: media on the left, facts on the right */
+.wf { margin-bottom: 64px; scroll-margin-top: 24px; }
+.wf .folder-tab { width: 52%; }
+.wf .folder-body { display: grid; grid-template-columns: 1.35fr 1fr; gap: 28px; padding: 24px; }
+.wf-title {
+  font-family: var(--display); font-weight: 800; font-stretch: 62%; text-transform: uppercase;
+  font-size: 56px; line-height: .9; margin-top: 12px;
+}
+.wf .row-k .sep { font-style: normal; color: var(--ink-3); }
+.wf .txt.lg { margin-top: 14px; }
+.wf-stats { display: grid; grid-template-columns: 1fr 1fr; column-gap: 18px; margin-top: 8px; }
+.wf-stats .row { margin-top: 16px; }
+.wf-stats .big.sm { font-size: 28px; }
+.wf-link {
+  display: inline-block; margin-top: 22px; font: 500 11px/1 var(--mono); letter-spacing: .1em;
+  color: var(--ink-3); text-decoration: none; transition: color .2s;
+}
+.wf-link:hover { color: var(--green); }
+
+/* media */
+.wm { border-radius: 8px; overflow: hidden; background: var(--card-2); }
+.wm img, .wm video { width: 100%; height: auto; display: block; }
+.wm figcaption { padding: 8px 2px 0; background: var(--card); font-size: 13px; color: var(--ink-2); }
+.wm.lead.empty { aspect-ratio: 4 / 3; }
+.wm.empty .shot-empty { flex-direction: column; gap: 12px; padding: 24px; text-align: center; display: flex; justify-content: center; align-items: center; }
+.wm.empty small { font: 400 12px/1.5 var(--sans); letter-spacing: 0; text-transform: none; color: var(--ink-3); max-width: 34ch; }
+.yt { position: relative; aspect-ratio: 16 / 9; }
+.yt iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.wm-more { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; margin-top: 10px; }
+
+.work-foot { display: flex; gap: 12px; flex-wrap: wrap; padding-top: 10px; }
+
+/* narrower screens: index on top, one column */
+@media (max-width: 1000px) {
+  .work-page .logo { position: relative; top: 0; left: 0; display: block; padding: 20px var(--gutter) 10px; }
+  .work { padding: 44px var(--gutter) 60px; }
+  .work-nav {
+    position: sticky; top: 0; left: 0; width: auto; flex-direction: row; overflow-x: auto; gap: 18px;
+    padding: 14px var(--gutter); background: var(--paper); border-bottom: 1.5px solid var(--rule);
+    scrollbar-width: none;
+  }
+  .work-nav a { white-space: nowrap; padding: 2px 0; }
+  .work-nav a:hover { transform: none; }
+  .work .work-head { margin-top: 0; }
+  .wf .folder-body { grid-template-columns: 1fr; }
+  html:has(.work-page) { scroll-padding-top: 70px; }
+}
+@media (max-width: 760px) {
+  .wf .folder-tab { width: 86%; font-size: 11px; }
+  .wf-title { font-size: 44px; }
+  .work-head .display { font-size: 110px; }
+}
