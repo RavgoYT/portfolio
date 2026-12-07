@@ -19,8 +19,11 @@ for (const job of jobs) {
   const SRC = new URL(`../${job.from}/`, import.meta.url)
   const OUT = new URL(`../${job.to}/`, import.meta.url)
   const files = await readdir(SRC).catch(() => null)
-  if (!files) { // e.g. on a build server, where the originals don't exist: keep what's committed
-    console.log(`photos: no ${job.from}/ folder here, keeping ${job.to} as is`)
+  // On a build server (Cloudflare, GitHub Actions) the folder only holds its
+  // .gitkeep, since the originals never leave your machine. Treat that as
+  // "nothing to do" and keep what's committed; syncing would delete every photo.
+  if (!files?.some((f) => IMG.test(f))) {
+    console.log(`photos: no originals in ${job.from}/ here, keeping ${job.to} as is`)
     continue
   }
   await mkdir(OUT, { recursive: true })
