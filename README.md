@@ -39,6 +39,10 @@ npm run build     # refreshes sites, GitHub and photos, then builds to dist/
 
 The data scripts also run on their own: `npm run sites`, `npm run github`, `npm run photos`. If one can't reach the network, it keeps the last snapshot, so a build never breaks because crt.sh or GitHub is having a bad day.
 
+### Staying fresh
+
+The site is hosted on Cloudflare, which rebuilds on every push to this repo. A GitHub Action ([`refresh.yml`](.github/workflows/refresh.yml)) runs the data scripts once a day. If a repo, live site or post actually changed, it commits the new snapshot, and that push sets off the rebuild. A quiet day means no commit and no rebuild. You can also run it by hand from the Actions tab.
+
 Optional environment variables:
 
 | Variable | What it's for |

@@ -1,0 +1,60 @@
+# Keeps the site current without you touching it.
+#
+# Once a day (and whenever you press "Run workflow" on the Actions tab) this
+# re-pulls your GitHub repos, re-checks which live sites are up, and refreshes
+# Instagram. If anything actually changed it commits the new data, and that
+# push is what makes Cloudflare rebuild and redeploy the site. No change, no
+# commit, no rebuild.
+#
+# Other repos can also ping it right after you push to them (see README):
+#   POST /repos/RavgoYT/portfolio/dispatches  {"event_type": "refresh"}
+name: Refresh site data
+
+on:
+  schedule:
+    - cron: '17 13 * * *' # daily, 6:17am Seattle (13:17 UTC)
+  workflow_dispatch:
+  repository_dispatch:
+    types: [refresh]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh
+  cancel-in-progress: true
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Pull repos, live sites and Instagram
+        run: npm run data
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }} # higher API limit
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}         # optional; without it the last photos stay
+
+      - name: Commit if anything changed
+        run: |
+          git add -A src public
+          # Not changes: github.json's run timestamp, and this repo's own "last
+          # pushed" (which moves every time this job pushes, so it'd loop daily)
+          self="${GITHUB_REPOSITORY#*/}"
+          norm() { jq -S --arg self "$self" 'del(.at) | .repos |= map(if .name == $self then del(.pushed) else . end)'; }
+          others=$(git diff --cached --name-only -- . ':!src/github.json')
+          if [ -z "$others" ] && diff -q <(git show HEAD:src/github.json | norm) <(norm < src/github.json) > /dev/null; then
+            echo "Nothing new."
+            exit 0
+          fi
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -m "Refresh site data"
+          git push
