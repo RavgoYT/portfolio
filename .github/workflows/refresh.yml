@@ -46,7 +46,7 @@ jobs:
       - name: Commit if anything changed
         run: |
           # only the fetched data; photos are managed by hand on your machine
-          git add -A src/github.json src/sites.json src/instagram.json public/instagram
+          git add -A src/github.json src/sites.json src/instagram.json $(ls -d public/instagram 2>/dev/null)
           # Not changes: github.json's run timestamp, and this repo's own "last
           # pushed" (which moves every time this job pushes, so it'd loop daily)
           self="${GITHUB_REPOSITORY#*/}"
