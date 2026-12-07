@@ -1,6 +1,6 @@
 /* ravgo.dev/work: same paper and folders, laid out as a normal scrolling page */
 .work-page { min-height: 100vh; }
-.work-page .grid { background-attachment: fixed; }
+.work-page .grid { background-attachment: fixed; background-position: center top; } /* zooms around the same point as the page */
 html:has(.work-page) { scroll-behavior: smooth; scroll-padding-top: 24px; }
 @media (prefers-reduced-motion: reduce) { html:has(.work-page) { scroll-behavior: auto; } }
 
@@ -75,3 +75,18 @@ html:has(.work-page) { scroll-behavior: smooth; scroll-padding-top: 24px; }
   .wf-title { font-size: 44px; }
   .work-head .display { font-size: 110px; }
 }
+
+/* ── Opening ─────────────────────────────────────────────────────────────── */
+html.booting:has(.work-page) { overflow: hidden; }
+html.booting .work-nav { opacity: 0; }
+.work-nav { transition: opacity .9s .15s; }
+.work { will-change: transform; }
+.work-course { z-index: 0; }
+.wf { position: relative; z-index: 1; }
+html.booted .work-course { opacity: .35; }
+
+/* the title rises letter by letter, a touch slower than the main site's */
+.work-head .display { clip-path: inset(-30% -20% -6% -20%); }
+.work-head .display .ch { display: inline-block; transform: translateY(112%) skewY(10deg); transform-origin: 0 100%; }
+html.lit .work-head .display .ch { transform: none; transition: transform 1.35s cubic-bezier(.16, 1, .3, 1) calc(var(--i) * 110ms); }
+@media (prefers-reduced-motion: reduce) { .work-head .display .ch { transform: none; } }
