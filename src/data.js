@@ -5,12 +5,12 @@ export const me = {
   github: 'RavgoYT',
   tz: 'America/Los_Angeles',
   // a couple of lines, no more
-  intro: 'Physics at UW. I build rocket software, telescope gear, and little tools for the web.',
+  intro: 'Physics at UW. I build rocket software, photograph the night sky, and make little tools for the web.',
   id: [
     ['Based in', 'Seattle, WA'],
     ['Studying', 'Physics, UW'],
   ],
-  photo: '', // e.g. '/me.jpg' (put the file in /public). Empty shows a placeholder frame.
+  photo: '/me.webp', // a file in /public (keep it small: the full-size original is in originals/, git-ignored). Empty shows a placeholder frame.
 }
 
 // ── Socials ─────────────────────────────────────────────────────────────────
@@ -34,12 +34,29 @@ export const instagramLinks = {
   // 'sunset.jpg': 'https://www.instagram.com/p/XXXXXXXX/',
 }
 
+// ── Astrophotography ────────────────────────────────────────────────────────
+// Drop photos into the  astro/  folder (next to package.json). They're resized
+// for the web and shown big, in a row, sorted by file name. The file name is
+// the caption: "01 Orion Nebula - M42.jpg" shows as "Orion Nebula | M42" (the
+// leading number only sets the order; " - " becomes " | "). Camera names like
+// DSC08367.jpg get no caption. To write one anyway, add it here by file name:
+// Photos listed here also come first, in this order.
+export const astroNotes = {
+  "The_Elephant's_Trunk.jpg": "Elephant's Trunk | IC 1396",
+  'The_Crescent_and_Butterfly.png': 'Crescent & Butterfly | NGC 6888',
+  'v2Collinder_399.jpg': 'Coathanger | Collinder 399',
+  'North_and_Pelican.png': 'North America & Pelican | NGC 7000',
+  'harvest_moon_super_stack.jpg': 'Harvest Moon | Stacked',
+}
+
 // ── Live sites ──────────────────────────────────────────────────────────────
 // Found automatically: `npm run sites` (also runs before every build) looks up
 // every *.ravgo.dev that has had an HTTPS certificate, keeps the ones that
 // still load, and saves them to src/sites.json with each page's <title>.
 // Use these to tidy that list up. Keys are the subdomain ('colors', not the URL).
+export const firstSites = ['axia'] // shown first, in this order (always checked, even if brand new)
 export const siteNotes = {
+  axia: 'Graphs worth sharing',
   colors: 'Palette generator',
   compress: 'Image + video compressor',
   duellum: '1v1 square shooter',
@@ -57,7 +74,7 @@ export const extraSites = [] // anything not on ravgo.dev: { host: 'name.com', u
 //   Topics) and ONLY tagged repos are shown. Until at least one repo has it,
 //   every public non-fork repo shows except those in `hidden`.
 export const showTopic = 'portfolio'
-export const hidden = ['RavgoYT', 'ipas', 'DiscordThemes', 'NitroPerks', 'ColabNotebooks']
+export const hidden = ['RavgoYT', 'ipas', 'DiscordThemes', 'NitroPerks', 'ColabNotebooks', 'scripts', 'talonsite', 'AnimatedFlowers', 'BioInvasion', 'Canvas', 'ParticleGenerativeFlowers', 'HieraMou']
 
 // Repos to show first, in this order. The rest follow, most recently pushed first.
 export const pinned = ['axia', 'BulbRemote', 'ColorVisualizer', 'solarsystem', 'Duellum']

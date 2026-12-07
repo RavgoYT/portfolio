@@ -5,6 +5,7 @@
 // so crt.sh knows every subdomain that has ever had one. We keep the ones that
 // still answer, and read each page's <title> and description.
 import { writeFile, readFile } from 'node:fs/promises'
+import { firstSites } from '../src/data.js'
 
 const DOMAIN = 'ravgo.dev'
 const OUT = new URL('../src/sites.json', import.meta.url)
@@ -55,6 +56,8 @@ try { hosts = await names() } catch (e) {
   hosts = prev.map((p) => p.host)
   console.warn(`sites: crt.sh unavailable (${e.message}); re-checking ${hosts.length} known sites`)
 }
+// sites you pin are always checked, even before the certificate logs catch up
+hosts = [...new Set([...firstSites.map((s) => `${s}.${DOMAIN}`), ...hosts])]
 const live = (await Promise.all(hosts.map(probe))).filter(Boolean)
 if (live.length || !prev.length) await writeFile(OUT, JSON.stringify(live, null, 2) + '\n')
 console.log(`sites: ${live.length} live of ${hosts.length} found → src/sites.json`)

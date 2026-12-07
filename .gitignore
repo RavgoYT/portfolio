@@ -6,3 +6,8 @@ dist
 # full-size originals; the resized copies in src/photos are committed
 /instagram/*
 !/instagram/.gitkeep
+/astro/*
+!/astro/.gitkeep
+
+# full-size originals of anything in public/
+/originals/
