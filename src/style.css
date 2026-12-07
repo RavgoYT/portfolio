@@ -366,6 +366,7 @@ html.flat .astro-shot .astro-img { width: 100% !important; }
 html.flat .astro-img { border-radius: 16px; }
 html.flat .astro-shot .big.sm { font-size: 26px; }
 
+.lightbox[hidden] { display: none; }
 .lightbox {
   position: fixed; inset: 0; z-index: 70; display: grid; place-items: center; padding: 64px 4vw 72px;
   background: rgba(10, 11, 13, .94); opacity: 0; transition: opacity .35s; cursor: zoom-out;
