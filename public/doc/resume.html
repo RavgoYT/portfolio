@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<base target="_blank">
+<meta charset="utf-8">
+<title>Ravnoor Ghuman -- Resume</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Inter+Tight:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  @page { size: Letter; margin: 0; }
+  :root {
+    --ink: #16181d;
+    --muted: #555b66;
+    --accent: #2f7d52;      /* green from the original resume */
+    --flame: #2f7d52;
+    --rule: #d5d9e0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #fff; }
+  body {
+    font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+    font-size: 9.8pt;
+    line-height: 1.32;
+    color: var(--ink);
+    font-feature-settings: "cv11" 1;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  .page {
+    width: 8.5in; height: 11in;
+    padding: 0.38in 0.5in 0.34in;
+    position: relative;
+    overflow: hidden;
+  }
+  /* thin top bar: blue fading into a short flame tip */
+  .page::before {
+    content: ""; position: absolute; left: 0; right: 0; top: 0; height: 5px;
+    background: var(--accent);
+  }
+
+  /* ---------- header ---------- */
+  header {
+    display: flex; justify-content: space-between; align-items: flex-end; gap: 18px;
+    padding-bottom: 7px; margin-bottom: 4px;
+    border-bottom: 1.5px solid var(--ink);
+  }
+  h1 {
+    font-family: "Inter Tight", "Inter", sans-serif;
+    font-size: 25pt; font-weight: 800; letter-spacing: 0; line-height: 1;
+  }
+  h1 .last { color: var(--accent); }
+  .tagline {
+    margin-top: 5px; font-size: 9.1pt; font-weight: 500; color: var(--muted); white-space: nowrap;
+  }
+  .tagline b { color: var(--ink); font-weight: 600; }
+  .contact {
+    display: grid; grid-template-columns: auto auto; column-gap: 12px; row-gap: 1px;
+    white-space: nowrap; font-size: 8.6pt; line-height: 1.45; color: var(--muted);
+  }
+  .contact a { color: var(--ink); text-decoration: none; }
+
+  /* ---------- sections ---------- */
+  section { margin-top: 6px; }
+  h2 {
+    display: flex; align-items: center; gap: 7px;
+    font-size: 9.3pt; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 3px;
+  }
+  h2::after { content: ""; flex: 1; height: 1px; background: var(--rule); }
+
+  .entry { margin-top: 3px; }
+  .entry:first-of-type { margin-top: 1px; }
+  .row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .org { font-weight: 700; }
+  .role { font-weight: 500; color: var(--ink); }
+  .sep { color: var(--rule); margin: 0 5px; font-weight: 400; }
+  .where { color: var(--muted); font-weight: 400; }
+  .date { color: var(--muted); white-space: nowrap; font-size: 9.2pt; font-feature-settings: "tnum" 1; }
+  .tech { color: var(--accent); font-weight: 500; font-size: 8.6pt; }
+
+  ul { list-style: none; margin-top: 1.5px; }
+  li { padding-left: 11px; margin-top: 1px; }
+  li::before {
+    content: "-"; display: inline-block; width: 10px; margin-left: -11px;
+    color: var(--muted); font-weight: 500;
+  }
+  li b { font-weight: 600; }
+
+  .edu-line { color: var(--muted); }
+  .skills { display: grid; grid-template-columns: 140px 1fr; row-gap: 1.5px; margin-top: 2px; }
+  .skills dt { font-weight: 600; }
+  .skills dd { color: var(--ink); }
+  .sub { display:flex; justify-content:space-between; align-items:baseline; margin-top:2.5px; }
+  .sub .role { font-style: italic; font-weight: 600; color: var(--ink); }
+  .group { margin: 2px 0 0 2px; padding-left: 9px; border-left: 1.5px solid var(--rule); }
+  .group .sub { margin-top: 0; }
+  .group + .group { margin-top: 3px; }
+  .contact a.u { color: var(--accent); }
+  .contact .sep { margin: 0 4px; }
+  .dd { letter-spacing: -0.06em; margin-right: 0.06em; font-feature-settings: "tnum" 0; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header>
+    <div>
+      <h1>Ravnoor <span class="last">Ghuman</span></h1>
+      <div class="tagline"><b>Applied Physics @ UW</b><span class="sep">|</span>Rocket state estimation &amp; ground software</div>
+    </div>
+    <div class="contact">
+      <a href="mailto:ravnoor.ghuman@gmail.com">ravnoor.ghuman@gmail.com</a><span></span>
+      <a class="u" href="https://www.linkedin.com/in/ravnoorg/">linkedin.com/in/ravnoorg</a><a class="u" href="https://github.com/RavgoYT">github.com/RavgoYT</a>
+      <a class="u" href="https://ravgo.dev">ravgo.dev</a><span>Seattle, WA<span class="sep">|</span>U.S. Citizen</span>
+    </div>
+  </header>
+
+  <section>
+    <h2>Education</h2>
+    <div class="entry">
+      <div class="row">
+        <div><span class="org">University of Washington, Seattle</span><span class="sep">|</span><span class="role">B.S. Applied Physics</span></div>
+        <div class="date">Expected June 2028</div>
+      </div>
+    </div>
+    <div class="entry">
+      <div class="row">
+        <div><span class="org">Bellevue College</span><span class="sep">|</span><span class="role">Associate of Arts &amp; Sciences (STEM DTA)</span><span class="sep">|</span><span class="role">GPA 3.52</span></div>
+        <div class="date">Sep 2024 <span class="dd">--</span> June 2026</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Technical Experience</h2>
+
+    <div class="entry">
+      <div class="row">
+        <div><span class="org">Society for Advanced Rocket Propulsion (SARP)</span><span class="sep">|</span><span class="where">Avionics subteam, 58 members</span></div>
+        <div class="date">June 2026 <span class="dd">--</span> Present</div>
+      </div>
+
+      <div class="group">
+      <div class="sub">
+        <div><span class="role">Sensor Fusion Engineer <span class="dd">--</span> Flight Software</span> <span class="tech">&nbsp;Embedded C</span></div>
+      </div>
+      <ul>
+        <li>Coordinate a 4-person team building the rocket's <b>embedded state-estimation library in C</b>: no heap, 2.9 KB footprint, following NASA/JPL's Power of Ten rules.</li>
+        <li>Built a Kalman filter core and event detection that needs 2 of 3 independent signals to agree; caught every event in a <b>200-flight Monte Carlo</b> simulation to 30,000 ft.</li>
+        <li>Integrating it on the <b>STM32 flight computer</b> at 400 Hz and extending it to a quaternion MEKF that predicts apogee and landing site.</li>
+      </ul>
+      </div>
+
+      <div class="group">
+      <div class="sub">
+        <div><span class="role">Project Lead, P&amp;ID Control Software <span class="dd">--</span> Ground Support</span> <span class="tech">&nbsp;Python, TypeScript, React, gRPC</span></div>
+      </div>
+      <ul>
+        <li>Created the P&amp;ID tool that <b>automates launch procedures and valve control</b>; solo-built its ~10,000-line React/TypeScript node-graph front end.</li>
+        <li>Wrote an <b>orthogonal line router</b> and collision-free auto-layout that cleans up hand-drawn diagrams.</li>
+        <li>Integrated it with the Python gRPC hub and PN (power &amp; network) controller; <b>verified on real valves</b>, with synced operator consoles and live telemetry.</li>
+      </ul>
+      </div>
+    </div>
+
+    <div class="entry">
+      <div class="row">
+        <div><span class="org">Bellevue College <span class="dd">--</span> Optics Lab</span><span class="sep">|</span><span class="role">Undergraduate Researcher (Capstone)</span><span class="where"> &nbsp;Mentor: Prof. R. Hobbs</span></div>
+        <div class="date">Apr <span class="dd">--</span> June 2026</div>
+      </div>
+      <ul>
+        <li>Proposed and ran an independent study of whether <b>static friction acts as a Hookean spring</b>, building a Michelson interferometer with 300 nm resolution.</li>
+        <li>Measured contact stiffness <b>k = (1.263 ± 0.015) × 10<sup>9</sup> N/m</b>; loading and unloading agreed within uncertainty, confirming elastic recovery.</li>
+        <li>Iterated the apparatus four times with 3D-printed optical mounts to cut vibration; co-authored a 12-page paper and presented a poster to a conference.</li>
+      </ul>
+    </div>
+
+    <div class="entry">
+      <div class="row">
+        <div><span class="org">Singh Trucklines</span><span class="sep">|</span><span class="role">Software Developer Intern</span><span class="where"> &nbsp;Renton, WA</span></div>
+        <div class="date">Nov 2024 <span class="dd">--</span> Jan 2025</div>
+      </div>
+      <ul>
+        <li>Built the company website and worked on <b>TMS Intermodal Dispatch</b>, its internal shipment-tracking software.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>Projects</h2>
+    <div class="entry">
+      <div class="row">
+        <div><span class="org">Deep-Sky Imaging System</span><span class="sep">|</span><span class="tech">Optics, 3D printing, N.I.N.A., PixInsight</span></div>
+      </div>
+      <ul>
+        <li>Built a custom rig with a <b>cooled full-spectrum camera</b>, autoguiding, a custom electronic focuser, and a 3D-printed Newtonian; tracked comet C/2025 A6's brightness magnitude over multiple months.</li>
+      </ul>
+    </div>
+    <div class="entry">
+      <div class="row">
+        <div><span class="org">Akira <span class="dd">--</span> AI Platform</span><span class="sep">|</span><span class="tech">JavaScript, Node.js, distributed GPU inference</span></div>
+      </div>
+      <ul>
+        <li>Scaled a Discord AI platform to <b>25,000+ users on 200+ servers</b>, serving 60+ Stable Diffusion models over a crowdsourced GPU cluster, in 2022.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>Leadership</h2>
+    <div class="entry">
+      <div class="row">
+        <div><span class="org">FIRST Robotics Team 3588</span><span class="sep">|</span><span class="role">Operations &amp; Program Lead</span></div>
+        <div class="date">2021 <span class="dd">--</span> 2025</div>
+      </div>
+      <ul>
+        <li>Coordinated five subteams for three seasons and wrote Java vision code for autonomous scoring; rebuilt sponsorships after the pandemic to <b>$20K+ per season</b>.</li>
+        <li>Founded a middle-school FTC team (later all-girls) and an elementary FLL team, and mentored at both the first year; remotely taught programming to underprivileged students in India.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>Skills</h2>
+    <dl class="skills">
+      <dt>Languages</dt><dd>C (C11, embedded), Python, TypeScript / JavaScript, Java, HTML/CSS</dd>
+      <dt>Tools &amp; Frameworks</dt><dd>STM32 / ARM Cortex-M, CMake, React, Node.js, gRPC, REST APIs, Git, Three.js</dd>
+      <dt>Estimation &amp; Sim</dt><dd>Kalman filtering (EKF / MEKF), sensor fusion, Monte Carlo validation, data analysis</dd>
+      <dt>Hardware &amp; Optics</dt><dd>Onshape CAD, 3D printing, CNC, Arduino, Michelson interferometry, cooled CMOS imaging</dd>
+    </dl>
+  </section>
+
+</div>
+</body>
+</html>

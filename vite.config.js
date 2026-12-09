@@ -1,15 +1,15 @@
 import { defineConfig } from 'vite'
 
-// /work → /work/ (without the slash, the dev server would hand back the main page)
+// /work → /work/, /resume → /resume/ (without the slash, the dev server would hand back the main page)
 const slash = (req, res, next) => {
-  const m = req.url.match(/^\/work(\?.*)?$/)
+  const m = req.url.match(/^\/(work|resume)(\?.*)?$/)
   if (!m) return next()
   res.statusCode = 301
-  res.setHeader('Location', '/work/' + (m[1] || ''))
+  res.setHeader('Location', '/' + m[1] + '/' + (m[2] || ''))
   res.end()
 }
 
-// two pages: the main site and the unlisted /work briefing page
+// three pages: the main site, the unlisted /work briefing page, and /resume
 export default defineConfig({
   plugins: [{
     name: 'work-trailing-slash',
@@ -18,7 +18,7 @@ export default defineConfig({
   }],
   build: {
     rollupOptions: {
-      input: { main: 'index.html', work: 'work/index.html' },
+      input: { main: 'index.html', work: 'work/index.html', resume: 'resume/index.html' },
     },
   },
 })

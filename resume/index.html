@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en" class="booted">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resume | Rav</title>
+  <meta name="description" content="Ravnoor Ghuman's resume: Applied Physics at UW, rocket state estimation and ground software." />
+  <meta name="theme-color" content="#e9e8e3" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..900&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+</head>
+<body class="resume-page">
+  <div class="grid" aria-hidden="true"></div>
+  <main class="rs">
+    <header class="rs-bar">
+      <div>
+        <h1 class="rs-title">Resume</h1>
+        <p class="rs-upd" id="updated"></p>
+      </div>
+      <div class="actions">
+        <a class="btn" href="/work/">Work <span>→</span></a>
+        <a class="btn solid" id="pdf" href="/doc/Ravnoor_Ghuman_Resume.pdf" download>Download PDF <span>↓</span></a>
+      </div>
+    </header>
+    <div class="rs-stage" id="stage">
+      <div class="rs-sheet" id="sheet">
+        <iframe id="doc" title="Ravnoor Ghuman's resume" src="/doc/resume.html" tabindex="-1"></iframe>
+        <a class="rs-open" id="open" href="/doc/Ravnoor_Ghuman_Resume.pdf" target="_blank" rel="noopener" aria-label="Open the resume as a PDF"></a>
+      </div>
+    </div>
+  </main>
+  <script type="module" src="/src/resume-page.js"></script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+/* ravgo.dev/resume: one sheet of paper, centered on the graph paper */
+.resume-page { min-height: 100vh; }
+.rs { position: relative; z-index: 1; max-width: 900px; margin: 0 auto; padding: 64px var(--gutter) 80px; }
+
+.rs-bar { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; flex-wrap: wrap; margin-bottom: 28px; }
+.rs-title {
+  font-family: var(--display); font-style: italic; font-weight: 900; font-stretch: 62%;
+  font-size: 64px; line-height: .85; text-transform: uppercase; color: var(--ink); margin: 0 0 12px -.03em;
+}
+.rs-upd { font: 500 12px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); min-height: 12px; }
+.rs-bar .actions { display: flex; gap: 12px; margin: 0; }
+
+/* the sheet: true letter size, scaled by --k to fit */
+.rs-stage { position: relative; }
+.rs-sheet {
+  --k: 1;
+  position: absolute; left: 50%; top: 0; width: 816px; height: 1056px;
+  transform-origin: top center; transform: translateX(-50%) scale(var(--k)) translateY(30px) rotate(.6deg);
+  background: #fff; border-radius: calc(5px / var(--k)); overflow: hidden;
+  box-shadow: 0 1px 2px rgba(25, 25, 25, .08), 0 calc(18px / var(--k)) calc(50px / var(--k)) rgba(25, 25, 25, .14);
+  opacity: 0; transition: opacity .7s var(--out), transform 1s var(--out);
+}
+.rs-sheet.in { opacity: 1; transform: translateX(-50%) scale(var(--k)); }
+.rs-sheet iframe { display: block; width: 100%; height: 100%; border: 0; }
+
+/* the whole sheet is a link to the PDF (the PDF keeps the resume's own links) */
+.rs-open { position: absolute; inset: 0; cursor: zoom-in; border-radius: inherit; }
+.rs-sheet:has(.rs-open:hover), .rs-sheet:has(.rs-open:focus-visible) { box-shadow: 0 1px 2px rgba(25, 25, 25, .08), 0 calc(26px / var(--k)) calc(70px / var(--k)) rgba(25, 25, 25, .2); }
+.rs-open:focus-visible { outline: calc(3px / var(--k)) solid var(--green); outline-offset: calc(4px / var(--k)); }
+@media (prefers-reduced-motion: reduce) { .rs-sheet { transition: none; } }
+
+@media (max-width: 560px) {
+  .rs { padding-top: 36px; }
+  .rs-title { font-size: 52px; }
+  .rs-bar .actions { width: 100%; }
+  .rs-bar .btn { flex: 1; padding: 0 12px; }
+}

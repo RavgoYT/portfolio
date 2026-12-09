@@ -4,14 +4,17 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
-    "predev": "node scripts/photos.mjs", "dev": "vite", "photos": "node scripts/photos.mjs",
+    "predev": "node scripts/photos.mjs",
+    "dev": "vite",
+    "photos": "node scripts/photos.mjs",
     "sites": "node scripts/sites.mjs",
     "github": "node scripts/github.mjs",
     "instagram": "node scripts/instagram.mjs",
     "data": "node scripts/photos.mjs && node scripts/sites.mjs && node scripts/github.mjs && node scripts/instagram.mjs",
     "prebuild": "npm run data",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "resume": "node scripts/resume.mjs"
   },
   "dependencies": {
     "gsap": "^3.13.0",
