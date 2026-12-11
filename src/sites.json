@@ -5,7 +5,7 @@
     "title": "Axia: graphs worth sharing",
     "desc": "Paste your data, get a clean figure with real error bars and weighted fits. No Python, no Excel, no server.",
     "image": "https://axia.ravgo.dev/og.png",
-    "checked": "2026-12-10"
+    "checked": "2026-12-11"
   },
   {
     "host": "bbg.ravgo.dev",
@@ -13,7 +13,7 @@
     "title": "100 things for bbg",
     "desc": "",
     "image": "",
-    "checked": "2026-12-10"
+    "checked": "2026-12-11"
   },
   {
     "host": "colors.ravgo.dev",
@@ -21,7 +21,7 @@
     "title": "Color Palette Generator",
     "desc": "",
     "image": "",
-    "checked": "2026-12-10"
+    "checked": "2026-12-11"
   },
   {
     "host": "compress.ravgo.dev",
@@ -29,7 +29,7 @@
     "title": "Image Compressor",
     "desc": "",
     "image": "",
-    "checked": "2026-12-10"
+    "checked": "2026-12-11"
   },
   {
     "host": "duellum.ravgo.dev",
@@ -37,7 +37,7 @@
     "title": "Duellum WiP",
     "desc": "",
     "image": "",
-    "checked": "2026-12-10"
+    "checked": "2026-12-11"
   },
   {
     "host": "issues.ravgo.dev",
@@ -45,7 +45,7 @@
     "title": "Issues",
     "desc": "",
     "image": "",
-    "checked": "2026-12-10"
+    "checked": "2026-12-11"
   },
   {
     "host": "mazes.ravgo.dev",
@@ -53,7 +53,7 @@
     "title": "Maze Generation & Pathfinding",
     "desc": "",
     "image": "",
-    "checked": "2026-12-10"
+    "checked": "2026-12-11"
   },
   {
     "host": "photos.ravgo.dev",
@@ -61,7 +61,7 @@
     "title": "Gallery",
     "desc": "",
     "image": "",
-    "checked": "2026-12-10"
+    "checked": "2026-12-11"
   },
   {
     "host": "quest.ravgo.dev",
@@ -69,7 +69,7 @@
     "title": "",
     "desc": "",
     "image": "",
-    "checked": "2026-12-10"
+    "checked": "2026-12-11"
   },
   {
     "host": "slate.ravgo.dev",
@@ -77,7 +77,7 @@
     "title": "Untitled document - Slate Docs",
     "desc": "",
     "image": "",
-    "checked": "2026-12-10"
+    "checked": "2026-12-11"
   },
   {
     "host": "space.ravgo.dev",
@@ -85,6 +85,6 @@
     "title": "3D Solar System Simulation",
     "desc": "",
     "image": "",
-    "checked": "2026-12-10"
+    "checked": "2026-12-11"
   }
 ]
