@@ -2,7 +2,7 @@
 // Normally read from src/github.json, a snapshot taken at build time
 // (scripts/github.mjs), so visitors make no GitHub API calls at all.
 // If there's no snapshot yet, it falls back to asking GitHub live.
-import { me, projects, pinned, hidden, showTopic } from './data.js'
+import { me, projects, pinned, hidden, showTopic, showcase } from './data.js'
 import found from './sites.json'
 import snap from './github.json'
 
@@ -54,7 +54,13 @@ export async function loadProjects() {
   // Opt-in by topic once any repo is tagged; otherwise everything minus `hidden`.
   const tagged = raw.filter((x) => x.topics.includes(showTopic))
   const list = (tagged.length ? tagged : raw.filter((x) => !x.fork)).filter((x) => !hide.has(low(x.name)))
-  return Promise.all(list.map(async (x) => {
+  const handmade = showcase.map((s) => ({
+    name: s.name, title: s.title || s.name, blurb: s.blurb || '', lang: s.lang || '', live: s.live || '', liveLabel: s.liveLabel, url: '',
+    pushed: s.updated, created: s.started, topics: s.tags || [], facts: s.facts || [], showcase: true,
+    images: s.images.map((i) => (typeof i === 'string' ? { src: i } : i)),
+    readme: (s.about || []).map((t) => `<p>${String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]))}</p>`).join(''),
+  }))
+  return Promise.all([...handmade, ...list.map(async (x) => {
     const o = extra[low(x.name)] || {}
     let imgs = (o.images || []).map((i) => (typeof i === 'string' ? { src: i } : i))
     const live = o.live ?? (x.home || '')
@@ -67,7 +73,7 @@ export async function loadProjects() {
       blurb: o.blurb || (x.desc && x.desc !== 'tbd' ? x.desc.trim() : ''),
       live, images: imgs,
     }
-  })).then((ps) => ps.sort((a, b) => {
+  })]).then((ps) => ps.sort((a, b) => {
     const pa = pins.indexOf(low(a.name)), pb = pins.indexOf(low(b.name))
     if (pa !== pb) return (pa < 0 ? 99 : pa) - (pb < 0 ? 99 : pb)
     return new Date(b.pushed) - new Date(a.pushed)
@@ -76,6 +82,7 @@ export async function loadProjects() {
 
 // README rendered to HTML by GitHub itself; relative images point back at the repo.
 export function loadReadme(p) {
+  if (p.showcase) return Promise.resolve(p.readme) // hand-written in data.js, already escaped; nothing to fetch or cache
   return cached('gh-readme-' + p.name, 60, async () => {
     let html = p.readme
     if (html === undefined) {

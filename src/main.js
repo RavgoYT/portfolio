@@ -149,10 +149,12 @@ function projectCard(p, i) {
     </div>
     ${row('Project ' + pad(i + 1), big(esc(p.title), nameSize(p.title)))}
     ${p.blurb ? row('What it is', `<p class="txt">${esc(p.blurb)}</p>`) : ''}
-    <div class="row pair"><div><p class="row-k">Updated</p>${big(ago(p.pushed), 34)}</div><div><p class="row-k">Stars</p>${big(p.stars, 34)}</div></div>
+    <div class="row pair"><div><p class="row-k">Updated</p>${big(ago(p.pushed), 34)}</div>${p.showcase
+      ? (p.facts[0] ? `<div><p class="row-k">${esc(p.facts[0][0])}</p>${big(esc(p.facts[0][1]), 34)}</div>` : '')
+      : `<div><p class="row-k">Stars</p>${big(p.stars, 34)}</div>`}</div>
     <div class="actions">
       <button class="btn solid" data-open="${i}">Open folder <span>→</span></button>
-      ${p.live ? ext(p.live, 'Site') : ''}
+      ${p.live ? ext(p.live, p.liveLabel || 'Site') : ''}
     </div>`, 'project', `<b class="tab-n">${pad(i + 1)}</b>`)
 }
 
@@ -438,6 +440,7 @@ function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.ad
 // ── Project viewer: the folder opens into a full sheet ──────────────────────
 const viewer = $('#viewer')
 let vi = -1, vimg = 0
+const pairs = (a) => a.reduce((o, x, k) => (k % 2 ? o[o.length - 1].push(x) : o.push([x]), o), [])
 function openViewer(i) {
   vi = (i + P.length) % P.length; vimg = 0
   const p = P[vi]
@@ -454,23 +457,25 @@ function openViewer(i) {
         <div class="sheet-grid">
           <div class="gallery">
             <div class="shot big-shot${p.images[0].og ? ' og' : ''}"><img class="shot-img" src="${esc(p.images[0].src)}" alt="${esc(p.title)}" /></div>
-            <p class="cap" id="vcap">${esc(p.images[0].caption || '')}</p>
             ${p.images.length > 1 ? `<div class="thumbs">${p.images.map((m, k) => `<button class="thumb${k ? '' : ' on'}" data-img="${k}"><img src="${esc(m.src)}" alt="" /></button>`).join('')}</div>` : ''}
+            <p class="cap" id="vcap">${esc(p.images[0].caption || '')}</p>
           </div>
           <div class="info">
             ${row('Project', big(esc(p.title), flat ? Math.floor(Math.min(nameSize(p.title) + 12, (innerWidth - 60) / (p.title.length * 0.54))) : nameSize(p.title) + 12))}
             ${p.blurb ? `<p class="txt lg">${esc(p.blurb)}</p>` : ''}
             <div class="actions">
-              ${p.live ? ext(p.live, 'Open site', 'btn solid') : ''}
-              ${ext(p.url, 'View code')}
+              ${p.live ? ext(p.live, p.liveLabel || 'Open site', 'btn solid') : ''}
+              ${p.url ? ext(p.url, 'View code') : ''}
             </div>
-            <div class="row pair"><div><p class="row-k">Language</p>${big(esc(p.lang || '—'), 34)}</div><div><p class="row-k">Stars</p>${big(p.stars, 34)}</div></div>
-            <div class="row pair"><div><p class="row-k">Started</p>${big(new Date(p.created).getFullYear(), 34)}</div><div><p class="row-k">Last push</p>${big(ago(p.pushed), 34)}</div></div>
+            ${p.showcase
+              ? pairs(p.facts).map(([a, b]) => `<div class="row pair">${[a, b].filter(Boolean).map(([k, v]) => `<div><p class="row-k">${esc(k)}</p>${big(esc(v), 34)}</div>`).join('')}</div>`).join('')
+              : `<div class="row pair"><div><p class="row-k">Language</p>${big(esc(p.lang || '—'), 34)}</div><div><p class="row-k">Stars</p>${big(p.stars, 34)}</div></div>`}
+            <div class="row pair"><div><p class="row-k">Started</p>${big(new Date(p.created).getUTCFullYear(), 34)}</div><div><p class="row-k">${p.showcase ? 'Last update' : 'Last push'}</p>${big(ago(p.pushed), 34)}</div></div>
             ${p.topics.length ? row('Topics', `<p class="topics">${p.topics.map((t) => `<span>${esc(t)}</span>`).join('')}</p>`) : ''}
           </div>
         </div>
         <section class="readme">
-          <p class="row-k">Readme</p>
+          <p class="row-k">${p.showcase ? 'About' : 'Readme'}</p>
           <div class="md" id="readme"><p class="txt">Loading…</p></div>
         </section>
       </div>

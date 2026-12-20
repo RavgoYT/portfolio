@@ -78,7 +78,34 @@ export const showTopic = 'portfolio'
 export const hidden = ['RavgoYT', 'ipas', 'DiscordThemes', 'NitroPerks', 'ColabNotebooks', 'scripts', 'talonsite', 'AnimatedFlowers', 'BioInvasion', 'Canvas', 'ParticleGenerativeFlowers', 'HieraMou']
 
 // Repos to show first, in this order. The rest follow, most recently pushed first.
-export const pinned = ['axia', 'BulbRemote', 'ColorVisualizer', 'solarsystem', 'Duellum']
+export const pinned = ['axia', 'gunnarz', 'BulbRemote', 'ColorVisualizer', 'solarsystem', 'Duellum']
+
+// Projects with no public repo, shown alongside the GitHub ones. Same folder,
+// written by hand: the facts take the place of GitHub's numbers, and `about`
+// (paragraphs) takes the place of the readme. `name` is the link: ravgo.dev/#gunnarz
+export const showcase = [
+  {
+    name: 'gunnarz',
+    title: 'Gunnarz.io',
+    blurb: 'A multiplayer top-down shooter in the browser. Pick a gun, armor and a color, drop into a lobby of up to 80 players, and earn perks as your score climbs.',
+    lang: 'C + TypeScript',
+    live: 'https://gunnarz.pages.dev/',
+    liveLabel: 'Play it', // the button's text (defaults to "Open site")
+    started: '2023',
+    updated: '2026-12-19',
+    facts: [['Server', 'Plain C'], ['Client', 'TypeScript']],
+    tags: ['multiplayer', 'webgl', 'websockets', 'wasm', 'game'],
+    images: [
+      { src: '/projects/gunnarz/gameplay.webp', caption: 'A lobby mid-fight, with the leaderboard and perk slots' },
+      { src: '/projects/gunnarz/perks.webp', caption: 'Picking a perk once your score opens a slot' },
+      { src: '/projects/gunnarz/menu.webp', caption: 'The menu: weapon, color and armor' },
+      { src: '/projects/gunnarz/dash.webp', caption: 'The dash perk' },
+    ],
+    about: [
+      "The server, written in C, runs the whole game; the browser client is TypeScript and WebGL, and runs the server's own movement code so you move the instant you press a key.",
+    ],
+  },
+]
 
 // Dress a project up. Keys are repo names (case-insensitive).
 //   title   display name (defaults to the repo name, with spaces added)
