@@ -13,6 +13,7 @@ import { execFileSync } from 'node:child_process'
 import { existsSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { createHash } from 'node:crypto'
+import { socials } from '../src/data.js'
 
 const ROOT = fileURLToPath(new URL('../', import.meta.url))
 const env = await readFile(ROOT + '.env.local', 'utf8').catch(() => '')
@@ -35,6 +36,9 @@ export async function publish() {
     // empty the phone's cell (keeps the contact grid's shape)
     html = html.replace(/(<span[^>]*>)\s*(?:\+?1[\s.-]?)?\(?\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{4}\s*(<\/span>)/g, '$1$2')
   }
+  // the site's public address (an alias) stands in for any personal email
+  const site = socials.find((s) => s.k === 'Email')?.v
+  if (site) html = html.replace(/[\w.+-]+@(?:gmail|outlook|hotmail|yahoo|icloud|proton)\.[a-z.]+/gi, site)
   // links inside the page open in a new tab rather than inside the viewer
   html = html.replace(/<head>/i, '<head>\n<base target="_blank">')
 

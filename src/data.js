@@ -17,7 +17,8 @@ export const me = {
 // Shown in the "Elsewhere" folder, the menu and the end of the page.
 // Set `url` to '' to hide one. An entry with `copy` and no url copies on click.
 export const socials = [
-  { k: 'Email', v: 'ravnoor.ghuman@gmail.com', url: 'mailto:ravnoor.ghuman@gmail.com' },
+  // an alias on the domain that forwards to my inbox (the resume's web copy uses it too)
+  { k: 'Email', v: 'contact@ravgo.dev', url: 'mailto:contact@ravgo.dev' },
   { k: 'Discord', v: 'ravgo', copy: 'ravgo' },
   { k: 'Instagram', v: '@bridgeboy_rav', url: 'https://www.instagram.com/bridgeboy_rav/' },
   { k: 'LinkedIn', v: 'in/ravnoorg', url: 'https://www.linkedin.com/in/ravnoorg/' },
