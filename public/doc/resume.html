@@ -21,14 +21,14 @@
   body {
     font-family: "Inter", "Segoe UI", system-ui, sans-serif;
     font-size: 9.8pt;
-    line-height: 1.32;
+    line-height: 1.45;
     color: var(--ink);
     font-feature-settings: "cv11" 1;
     -webkit-print-color-adjust: exact; print-color-adjust: exact;
   }
   .page {
     width: 8.5in; height: 11in;
-    padding: 0.38in 0.5in 0.34in;
+    padding: 0.42in 0.5in 0.4in;
     position: relative;
     overflow: hidden;
   }
@@ -60,7 +60,7 @@
   .contact a { color: var(--ink); text-decoration: none; }
 
   /* ---------- sections ---------- */
-  section { margin-top: 6px; }
+  section { margin-top: 14px; }
   h2 {
     display: flex; align-items: center; gap: 7px;
     font-size: 9.3pt; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase;
@@ -68,7 +68,7 @@
   }
   h2::after { content: ""; flex: 1; height: 1px; background: var(--rule); }
 
-  .entry { margin-top: 3px; }
+  .entry { margin-top: 7px; }
   .entry:first-of-type { margin-top: 1px; }
   .row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
   .org { font-weight: 700; }
@@ -79,7 +79,7 @@
   .tech { color: var(--accent); font-weight: 500; font-size: 8.6pt; }
 
   ul { list-style: none; margin-top: 1.5px; }
-  li { padding-left: 11px; margin-top: 1px; }
+  li { padding-left: 11px; margin-top: 2px; }
   li::before {
     content: "-"; display: inline-block; width: 10px; margin-left: -11px;
     color: var(--muted); font-weight: 500;
@@ -94,7 +94,7 @@
   .sub .role { font-style: italic; font-weight: 600; color: var(--ink); }
   .group { margin: 2px 0 0 2px; padding-left: 9px; border-left: 1.5px solid var(--rule); }
   .group .sub { margin-top: 0; }
-  .group + .group { margin-top: 3px; }
+  .group + .group { margin-top: 6px; }
   .contact a.u { color: var(--accent); }
   .contact .sep { margin: 0 4px; }
   .dd { letter-spacing: -0.06em; margin-right: 0.06em; font-feature-settings: "tnum" 0; }
@@ -122,12 +122,14 @@
         <div><span class="org">University of Washington, Seattle</span><span class="sep">|</span><span class="role">B.S. Applied Physics</span></div>
         <div class="date">Expected June 2028</div>
       </div>
+      <div class="edu-line">Coursework: Differential Equations, Thermal Physics, Experimental Physics</div>
     </div>
     <div class="entry">
       <div class="row">
         <div><span class="org">Bellevue College</span><span class="sep">|</span><span class="role">Associate of Arts &amp; Sciences (STEM DTA)</span><span class="sep">|</span><span class="role">GPA 3.52</span></div>
         <div class="date">Sep 2024 <span class="dd">--</span> June 2026</div>
       </div>
+      <div class="edu-line">Coursework: Linear Algebra, Multivariable Calculus</div>
     </div>
   </section>
 
@@ -145,9 +147,9 @@
         <div><span class="role">Sensor Fusion Engineer <span class="dd">--</span> Flight Software</span> <span class="tech">&nbsp;Embedded C</span></div>
       </div>
       <ul>
-        <li>Coordinate a 4-person team building the rocket's <b>embedded state-estimation library in C</b>: no heap, 2.9 KB footprint, following NASA/JPL's Power of Ten rules.</li>
-        <li>Built a Kalman filter core and event detection that needs 2 of 3 independent signals to agree; caught every event in a <b>200-flight Monte Carlo</b> simulation to 30,000 ft.</li>
-        <li>Integrating it on the <b>STM32 flight computer</b> at 400 Hz and extending it to a quaternion MEKF that predicts apogee and landing site.</li>
+        <li>Coordinate a 4-person team building the rocket's <b>state-estimation library in embedded C</b>.</li>
+        <li>Built the Kalman filter and flight-event detection, which caught every event across <b>200 simulated flights</b>.</li>
+        <li>Integrating it on the <b>STM32 flight computer</b> and extending it to predict apogee and landing site.</li>
       </ul>
       </div>
 
@@ -156,9 +158,8 @@
         <div><span class="role">Project Lead, P&amp;ID Control Software <span class="dd">--</span> Ground Support</span> <span class="tech">&nbsp;Python, TypeScript, React, gRPC</span></div>
       </div>
       <ul>
-        <li>Created the P&amp;ID tool that <b>automates launch procedures and valve control</b>; solo-built its ~10,000-line React/TypeScript node-graph front end.</li>
-        <li>Wrote an <b>orthogonal line router</b> and collision-free auto-layout that cleans up hand-drawn diagrams.</li>
-        <li>Integrated it with the Python gRPC hub and PN (power &amp; network) controller; <b>verified on real valves</b>, with synced operator consoles and live telemetry.</li>
+        <li>Created the tool that <b>automates launch procedures and valve control</b>, including its ~10,000-line React/TypeScript front end.</li>
+        <li>Used it to actuate valves, read sensors and run automated sequences at a successful <b>cold flow and hot fire</b>.</li>
       </ul>
       </div>
     </div>
@@ -169,9 +170,8 @@
         <div class="date">Apr <span class="dd">--</span> June 2026</div>
       </div>
       <ul>
-        <li>Proposed and ran an independent study of whether <b>static friction acts as a Hookean spring</b>, building a Michelson interferometer with 300 nm resolution.</li>
-        <li>Measured contact stiffness <b>k = (1.263 ± 0.015) × 10<sup>9</sup> N/m</b>; loading and unloading agreed within uncertainty, confirming elastic recovery.</li>
-        <li>Iterated the apparatus four times with 3D-printed optical mounts to cut vibration; co-authored a 12-page paper and presented a poster to a conference.</li>
+        <li>Ran an independent study of static friction, building a Michelson interferometer with <b>300 nm resolution</b>.</li>
+        <li>Went through four versions of the setup using 3D-printed mounts; co-authored a 12-page paper and presented a poster at a conference.</li>
       </ul>
     </div>
 
@@ -188,6 +188,15 @@
 
   <section>
     <h2>Projects</h2>
+    <div class="entry">
+      <div class="row">
+        <div><span class="org">Gunnarz.io <span class="dd">--</span> Multiplayer Browser Game</span><span class="sep">|</span><span class="tech">C, TypeScript, WebGL, WebSockets, WebAssembly</span></div>
+        <div class="date">2023 <span class="dd">--</span> Present</div>
+      </div>
+      <ul>
+        <li>Built a real-time top-down shooter with a <b>game server in plain C</b> that supports lobbies of up to 80 players.</li>
+      </ul>
+    </div>
     <div class="entry">
       <div class="row">
         <div><span class="org">Deep-Sky Imaging System</span><span class="sep">|</span><span class="tech">Optics, 3D printing, N.I.N.A., PixInsight</span></div>
@@ -214,8 +223,8 @@
         <div class="date">2021 <span class="dd">--</span> 2025</div>
       </div>
       <ul>
-        <li>Coordinated five subteams for three seasons and wrote Java vision code for autonomous scoring; rebuilt sponsorships after the pandemic to <b>$20K+ per season</b>.</li>
-        <li>Founded a middle-school FTC team (later all-girls) and an elementary FLL team, and mentored at both the first year; remotely taught programming to underprivileged students in India.</li>
+        <li>Coordinated five subteams for three seasons and rebuilt sponsorships to <b>$20K+ per season</b>.</li>
+        <li>Founded and mentored an FTC team at <b>Nelson Middle School</b> and an FLL team at <b>Talbot Hill Elementary</b>.</li>
       </ul>
     </div>
   </section>
